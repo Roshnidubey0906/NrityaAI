@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NrityaAI | Indian Classical Dance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">NrityaAI
+    <small>FEEL · LEARN · PRESERVE</small>
+  </div>
+
+  <p class="side-heading">WORKSPACE</p>
+  <nav>
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="recognition">AI Dance Recognition</a>
+    <a href="#" data-page="profile">Complete Dance Profile</a>
+    <a href="#" data-page="pose">Pose Estimation & Feedback</a>
+    <a href="#" data-page="heritage">Dance Heritage & Culture</a>
+    <a href="#" data-page="explore">Explore 9 Dance Forms</a>
+    <a href="#" data-page="quiz">Dance Knowledge Quiz</a>
+    <a href="#" data-page="history">My Learning History</a>
+    <a href="#" data-page="report">Download Report PDF</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    Preserving Indian Classical Arts
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button id="menuBtn">☰</button>
+  <span>NrityaAI / <b id="pageName">Home</b></span>
+  <span class="learner">Learner</span>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">A JOURNEY THROUGH INDIA'S CLASSICAL ARTS</span>
+      <h1>Discover the Soul<br>of Indian Dance.</h1>
+      <p>Explore timeless traditions, understand every movement and celebrate the stories behind the art.</p>
+      <button class="primary" onclick="showPage('recognition')">Begin Your Journey →</button>
+    </div>
+    <img src="assets/hero.png" alt="Indian classical dancer">
+  </div>
+
+  <div class="welcome">
+    <span class="eyebrow">YOUR CREATIVE SPACE</span>
+    <h2>Welcome to NrityaAI</h2>
+    <p>A thoughtful space to identify, learn and preserve India's classical dance heritage.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card sage">
+      <img src="assets/card/recognition.png" alt="Dance recognition">
+      <div class="card-content">
+        <span>01 · DISCOVER</span>s
+        <h3>AI Dance<br>Recognition</h3>
+        <p>Upload an image and identify its classical dance form.</p>
+        <button onclick="showPage('recognition')">Explore →</button>
+      </div>
+    </div>
+
+    <div class="feature-card lilac">
+      <img src="assets/card/profile.jpg" alt="Dance profile">
+      <div class="card-content">
+        <span>02 · LEARN</span>
+        <h3>Complete<br>Dance Profile</h3>
+        <p>Explore dance history, costumes, music and artists.</p>
+        <button onclick="showPage('profile')">Explore →</button>
+      </div>
+    </div>
+
+    <div class="feature-card blush">
+      <img src="assets/card/pose.jpg" alt="Dance pose">
+      <div class="card-content">
+        <span>03 · PRACTICE</span>
+        <h3>Pose Estimation<br>& Feedback</h3>
+        <p>Analyze body alignment and practice your movements.</p>
+        <button onclick="showPage('pose')">Explore →</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Learn Beyond the Movement</h2>
+
+  <div class="small-grid">
+    <div class="small-card">
+      <img src="assets/card/heritage.jpg" alt="Dance heritage">
+      <h3>Dance Heritage & Culture</h3>
+      <button onclick="showPage('heritage')">Discover →</button>
+    </div>
+    <div class="small-card">
+      <img src="assets/card/forms.jpg" alt="Classical dance forms">
+      <h3>Explore 9 Dance Forms</h3>
+      <button onclick="showPage('explore')">Explore →</button>
+    </div>
+    <div class="small-card">
+     <img src="../assets/cards/quiz.jpg"> alt="Knowledge quiz">
+      <h3>Dance Knowledge Quiz</h3>
+      <button onclick="showPage('quiz')">Start Quiz →</button>
+    </div>
+    <div class="small-card">
+      <img src="assets/card/history.jpg" alt="Learning history">
+      <h3>My Learning History</h3>
+      <button onclick="showPage('history')">View History →</button>
+    </div>
+  </div>
+
+  <div class="report-strip">
+    <div>
+      <h3>Download Your Dance Report</h3>
+      <p>Keep your prediction and learning information in one document.</p>
+    </div>
+    <button class="primary" onclick="showPage('report')">View Reports →</button>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="page" id="recognition">
+  <div class="page-heading">
+    <span class="eyebrow">ART MEETS INTELLIGENCE</span>
+    <h1>AI Dance Recognition</h1>
+    <p>Upload a dance photograph to identify its classical form.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Upload Your Image</h2>
+    <p>Use a clear, well-lit full-body dance photograph.</p>
+    <input type="file" id="danceImage" accept="image/*">
+    <div class="image-preview">
+      <img id="preview" hidden alt="Selected dance image">
+      <span id="previewText">Your image preview will appear here.</span>
+    </div>
+    <button class="primary" id="predictBtn" disabled>Identify Dance Form →</button>
+    <p class="muted" id="predictStatus">Model integration pending.</p>
+  </div>
+
+  <div class="panel result" id="result" hidden>
+    <span class="eyebrow">PREDICTION RESULT</span>
+    <h2 id="danceName">Bharatanatyam</h2>
+    <h3>Confidence: <span id="confidence">94.2%</span></h3>
+    <div class="progress"><span id="confidenceBar"></span></div>
+    <p id="predictionNote"></p>
+    <button class="primary" onclick="showPage('profile')">View Complete Profile →</button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="page-heading">
+    <span class="eyebrow">KNOW THE ART</span>
+    <h1>Complete Dance Profile</h1>
+    <p>Discover the history and identity of Indian classical dances.</p>
+  </div>
+  <div class="panel">
+    <label>Select Dance Form</label>
+    <select id="danceSelect"></select>
+    <div id="profileDetails"></div>
+  </div>
+</section>
+
+<!-- POSE -->
+
+<!-- POSE ESTIMATION & FEEDBACK -->
+<section class="page" id="pose">
+
+  <div class="page-heading">
+    <span class="eyebrow">ALIGN · OBSERVE · IMPROVE</span>
+    <h1>Pose Estimation & Feedback</h1>
+    <p>Compare your dance posture with a reference pose and improve your movements.</p>
+  </div>
+
+  <!-- IMAGE UPLOAD SECTION -->
+  <div class="pose-upload-grid">
+
+    <!-- REFERENCE IMAGE -->
+    <div class="panel pose-upload-card">
+      <span class="eyebrow">01 · REFERENCE POSE</span>
+      <h2>Reference Image</h2>
+      <p>Upload the correct dance pose for comparison.</p>
+
+      <input type="file" id="referenceImage" accept="image/*">
+
+      <div class="pose-preview-box">
+        <img id="referencePreview" hidden alt="Reference pose preview">
+        <span id="referencePlaceholder">Reference image preview</span>
+      </div>
+    </div>
+
+    <!-- ACTUAL IMAGE -->
+    <div class="panel pose-upload-card">
+      <span class="eyebrow">02 · YOUR PERFORMANCE</span>
+      <h2>Actual Image</h2>
+      <p>Upload your own dance posture to analyze.</p>
+
+      <input type="file" id="actualImage" accept="image/*">
+
+      <div class="pose-preview-box">
+        <img id="actualPreview" hidden alt="Your actual pose preview">
+        <span id="actualPlaceholder">Your image preview</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pose-action">
+    <button class="primary" id="analyzePoseBtn" disabled>
+      Analyze My Pose →
+    </button>
+    <p id="poseStatus" class="muted">
+      Upload both images to begin pose comparison.
+    </p>
+  </div>
+
+  <!-- ANALYSIS RESULT -->
+  <div class="panel pose-results" id="poseResults" hidden>
+
+    <span class="eyebrow">YOUR ANALYSIS</span>
+    <h2>Pose Comparison Results</h2>
+
+    <div class="analysis-grid">
+
+      <div class="fact">
+        <b>BODY KEYPOINTS</b>
+        <p id="keypointStatus">Waiting for model integration.</p>
+      </div>
+
+      <div class="fact">
+        <b>JOINT ALIGNMENT</b>
+        <p id="alignmentStatus">Waiting for model integration.</p>
+      </div>
+
+      <div class="fact">
+        <b>POSE DIFFERENCE</b>
+        <p id="differenceStatus">Waiting for model integration.</p>
+      </div>
+
+    </div>
+
+    <div class="comparison-heading">
+      <h2>Visual Comparison</h2>
+      <p>Reference pose and your actual pose will be compared here.</p>
+    </div>
+
+    <div class="comparison-grid">
+      <div>
+        <h3>Reference Pose</h3>
+        <img id="resultReference" alt="Reference comparison">
+      </div>
+
+      <div>
+        <h3>Actual Pose</h3>
+        <img id="resultActual" alt="Actual comparison">
+      </div>
+    </div>
+
+    <div class="feedback-box">
+      <span class="eyebrow">PERSONALIZED GUIDANCE</span>
+      <h2>Corrective Suggestions</h2>
+      <p id="correctionFeedback">
+        Pose feedback will appear here after connecting the pose estimation model.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- LIVE CAMERA COMING SOON -->
+  <div class="panel live-pose-card">
+
+    <div>
+      <span class="eyebrow">UPCOMING FEATURE</span>
+      <h2>Real-Time Live Camera Analysis</h2>
+      <p>
+        Practice your dance movements in front of your camera.
+        Get real-time body tracking, posture analysis and instant
+        corrective suggestions.
+      </p>
+      <span class="coming-soon">COMING SOON</span>
+    </div>
+
+    <div class="live-camera-placeholder">
+      <div class="camera-outline"></div>
+      <span>Live Pose Tracking</span>
+      <small>Real-time analysis coming soon</small>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HERITAGE -->
+<section class="page" id="heritage">
+  <div class="page-heading">
+    <span class="eyebrow">ROOTED IN TRADITION</span>
+    <h1>Dance Heritage & Culture</h1>
+    <p>Understand the stories and cultural identity behind the movements.</p>
+  </div>
+  <div class="panel heritage-banner">
+    <h2>Many Traditions. One Shared Heritage.</h2>
+    <p>Indian classical dance preserves poetry, mythology, music, rituals and regional identity.</p>
+  </div>
+  <div class="small-grid">
+    <div class="panel"><h3>Storytelling</h3><p>Gestures and expressions bring stories to life.</p></div>
+    <div class="panel"><h3>Music & Rhythm</h3><p>Each dance form has its own musical tradition.</p></div>
+    <div class="panel"><h3>Costumes & Jewellery</h3><p>Traditional attire reflects regional artistry.</p></div>
+    <div class="panel"><h3>Living Heritage</h3><p>Artists and teachers preserve these traditions.</p></div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="explore">
+  <div class="page-heading">
+    <span class="eyebrow">NINE CLASSICAL TRADITIONS</span>
+    <h1>Explore 9 Dance Forms</h1>
+    <p>Explore the different traditions of Indian classical dance.</p>
+  </div>
+  <div class="dance-grid" id="danceGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <div class="page-heading">
+    <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+    <h1>Dance Knowledge Quiz</h1>
+  </div>
+  <div class="panel quiz-panel">
+    <p id="questionCount"></p>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="quizFeedback"></p>
+    <button class="primary" id="nextQuestion" disabled>Next Question →</button>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+  <div class="page-heading">
+    <span class="eyebrow">YOUR PERSONAL JOURNEY</span>
+    <h1>My Learning History</h1>
+    <p>Review your recognition and quiz activities.</p>
+  </div>
+  <div class="panel">
+    <h2>Recent Activities</h2>
+    <div id="historyList"></div>
+    <button class="secondary" id="clearHistory">Clear History</button>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="page" id="report">
+  <div class="page-heading">
+    <span class="eyebrow">SAVE YOUR DISCOVERIES</span>
+    <h1>Download Report PDF</h1>
+    <p>Generate a report of your dance prediction and profile.</p>
+  </div>
+  <div class="panel">
+    <h2>NrityaAI Learning Report</h2>
+    <p id="reportSummary">Complete a recognition first.</p>
+    <button class="primary" id="downloadReport">Download PDF</button>
+  </div>
+</section>
+
+<footer>NRITYAAI · Preserving Indian Classical Dance through Technology</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
