@@ -1,0 +1,15 @@
+                   precision    recall  f1-score   support
+
+    Bharatanatyam       1.00      1.00      1.00        65
+  Kathak_HD_Clean       1.00      1.00      1.00        65
+  Kathakali_final       1.00      1.00      1.00        65
+Manipuri_HD_Clean       0.46      0.48      0.47        65
+      Mohiniattam       0.69      0.92      0.79        65
+Sattriya_HD_Clean       0.68      0.78      0.73        65
+            chauu       1.00      1.00      1.00        65
+        kuchipudi       1.00      0.98      0.99        65
+  odissi_HD_Clean       0.61      0.29      0.40        65
+
+         accuracy                           0.83       585
+        macro avg       0.83      0.83      0.82       585
+     weighted avg       0.83      0.83      0.82       585

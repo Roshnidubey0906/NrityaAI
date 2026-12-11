@@ -1,0 +1,26 @@
+
+.venv/
+venv/
+dance-env/
+__pycache__/
+*.pyc
+
+# Dataset
+dance_processed/
+dataset/
+data/
+
+# Model checkpoints
+models/*.keras
+!models/best_dance_model.keras
+backup_models/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+.ipynb_checkpoints/
+.DS_Store
